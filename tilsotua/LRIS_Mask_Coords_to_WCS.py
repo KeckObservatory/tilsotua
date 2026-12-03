@@ -226,7 +226,7 @@ def refraction_correction(ra0:float, dec0:float):
     return DA1, DD1
 
 
-def xytowcs(data_input_name:str,output_file:str,
+def xytowcs(data_input_name:str,output_file:str,catalog_keyword='gaia',
             obj_file:str=None, file1:str=None,
             mag_band:str='I')->None:
     """
@@ -250,6 +250,10 @@ def xytowcs(data_input_name:str,output_file:str,
             like to generate. DO NOT INCLUDE FILE EXTENSIONS
             like .fits or .csv. e.g. "output_file".
 
+        catalog_keyword: str, defaults to 'gaia'
+            Sets the catalog to query for objects to place in alignment boxes during mask
+            shift calculation
+
         obj_file: str, optional
             Path to the object catalog file that was used as an input to AUTOSLIT
             when generating the mask design files corresponding to data_input_name.
@@ -266,7 +270,7 @@ def xytowcs(data_input_name:str,output_file:str,
 
         mag_band: str, optional
             Filter band in which AUTOSLIT
-            was fed object magnitudes.
+            was fed object magnitudes. 
 
     Returns:
         None
@@ -288,7 +292,7 @@ def xytowcs(data_input_name:str,output_file:str,
     x_center = 305. #point treated as the center on the ccd
 
     #  catalog_keyword = 'panstarrs'   #uncomment the desired catalog to be used
-    catalog_keyword = 'gaia'
+    #catalog_keyword = 'gaia'
     #   catalog_keyword = 'custom'
     if catalog_keyword == 'custom':
         catalog_file = input('Catalog filename:')
