@@ -252,7 +252,8 @@ def xytowcs(data_input_name:str,output_file:str,catalog_keyword='gaia',
 
         catalog_keyword: str, defaults to 'gaia'
             Sets the catalog to query for objects to place in alignment boxes during mask
-            shift calculation
+            shift calculation. Set to choice of 'gaia','panstarrs', or 'custom.' The choice
+            of custom will prompt the user for a custom catalog file.
 
         obj_file: str, optional
             Path to the object catalog file that was used as an input to AUTOSLIT
@@ -291,9 +292,6 @@ def xytowcs(data_input_name:str,output_file:str,catalog_keyword='gaia',
     bend = 1.94 * rpd #angle of the bend in the mask
     x_center = 305. #point treated as the center on the ccd
 
-    #  catalog_keyword = 'panstarrs'   #uncomment the desired catalog to be used
-    #catalog_keyword = 'gaia'
-    #   catalog_keyword = 'custom'
     if catalog_keyword == 'custom':
         catalog_file = input('Catalog filename:')
     else:
