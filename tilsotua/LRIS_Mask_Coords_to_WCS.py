@@ -252,8 +252,12 @@ def xytowcs(data_input_name:str,output_file:str,catalog_keyword='gaia',
 
         catalog_keyword: str, defaults to 'gaia'
             Sets the catalog to query for objects to place in alignment boxes during mask
-            shift calculation. Set to choice of 'gaia','panstarrs', or 'custom.' The choice
-            of custom will prompt the user for a custom catalog file.
+            shift calculation.
+            If the keyword is not "gaia" or "panstarrs," it is treated as the filename of
+            a custom catalog of objects. This catalog will be used when calculating the mask
+            shift instead of querying Gaia or PanSTARRS.
+            Custom catalogs must be formated to be read as an astropy table with 'ra'
+            and 'dec' columns
 
         obj_file: str, optional
             Path to the object catalog file that was used as an input to AUTOSLIT
@@ -291,11 +295,6 @@ def xytowcs(data_input_name:str,output_file:str,catalog_keyword='gaia',
     mask_angle = 8.06 * rpd #angle of mask to the focal plane
     bend = 1.94 * rpd #angle of the bend in the mask
     x_center = 305. #point treated as the center on the ccd
-
-    if catalog_keyword == 'custom':
-        catalog_file = input('Catalog filename:')
-    else:
-        catalog_file = ''
 
     #================================================================================================================================
 
