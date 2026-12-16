@@ -139,7 +139,7 @@ def get_shift(data,theta,catalog_keyword,output_file,ref_system,racenter,deccent
                 ra_shifts.append((ra_avg-obj['ra'][min_diff])*np.cos(dec_avg*np.pi/180.))
                 dec_shifts.append(dec_avg-obj['dec'][min_diff])
 
-            if catalog_keyword == 'panstarrs':
+            elif catalog_keyword == 'panstarrs':
                 obj = Catalogs.query_region(coord, radius=15*u.arcsec, catalog='Panstarrs', data_release='dr2')
                 # mag_cutoff = (obj['gMeanKronMag']>18.)
                 #obj = obj[mag_cutoff]
@@ -166,8 +166,8 @@ def get_shift(data,theta,catalog_keyword,output_file,ref_system,racenter,deccent
                 ra_shifts.append((ra_avg-obj['raMean'][min_diff])*np.cos(dec_avg*np.pi/180.))
                 dec_shifts.append(dec_avg-obj['decMean'][min_diff])
 
-            if catalog_keyword == 'custom':
-                obj = Table.read(filename)
+            else:
+                obj = Table.read(catalog_keyword)
                 objects_ra.append(obj['ra'])
                 objects_dec.append(obj['dec'])
 
